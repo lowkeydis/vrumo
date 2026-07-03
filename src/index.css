@@ -1,0 +1,575 @@
+/*
+  ┌─────────────────────────────────────────────────────────────────────┐
+  │  VRUMO — PREMIUM WHITE & GOLD DESIGN SYSTEM                        │
+  │  Font: Inter (Urban Company style — clean, modern, tight headings) │
+  └─────────────────────────────────────────────────────────────────────┘
+*/
+
+/* ── Google Fonts – Inter (300–800) ── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+body {
+  @apply overflow-x-hidden w-full;
+}
+
+/* ─────────────────────────────────────────────
+   Design Tokens  (@theme — Tailwind v4)
+───────────────────────────────────────────── */
+@theme {
+  /* Brand Palette — White & Blue Modern */
+  --color-primary:    #2563EB;   /* Blue                       */
+  --color-secondary:  #0A0A0A;   /* Deep Black                 */
+  --color-accent:     #2563EB;   /* Blue accent                */
+  --color-royal:      #1D4ED8;   /* Darker Blue                */
+  --color-charcoal:   #2C2C2C;   /* Body text charcoal         */
+  --color-silver:     #888888;   /* Muted text                 */
+  --color-background: #FFFFFF;   /* Pure White                 */
+  --color-foreground: #0A0A0A;   /* Deep Black text            */
+
+  /* ── Typography — Pure Inter ── */
+  --font-heading: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body:    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono:    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Legacy alias */
+  --font-inter: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Elevation / Shadows — refined for white backgrounds */
+  --shadow-premium: 0 2px 8px rgba(0,0,0,0.04), 0 8px 32px rgba(0,0,0,0.06);
+  --shadow-luxury:  0 12px 48px rgba(0,0,0,0.12);
+  --shadow-glow:    0 8px 24px rgba(37,99,235,0.35);
+  --shadow-navbar:  0 2px 20px rgba(0,0,0,0.06);
+}
+
+/* ─────────────────────────────────────────────
+   Base Reset & Body
+───────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont,
+               'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-optical-sizing: auto;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont,
+               'Segoe UI', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.75;
+  letter-spacing: -0.005em;
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+}
+
+/* ─────────────────────────────────────────────
+   Heading Scale — Urban Company Style
+   Inter with negative letter-spacing for
+   tight, clean, modern headings
+───────────────────────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Inter', sans-serif;
+  color: #0A0A0A;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(40px, 5.5vw, 68px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+h2 {
+  font-size: clamp(28px, 3.5vw, 46px);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+h3 {
+  font-size: clamp(20px, 2vw, 26px);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+}
+h4, h5, h6 {
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+h4 { font-size: 18px; }
+h5 { font-size: 16px; }
+h6 { font-size: 14px; }
+
+/* ─────────────────────────────────────────────
+   Paragraph / Body Copy — Urban Company Style
+───────────────────────────────────────────── */
+p {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.75;
+  color: #3D3D3D;
+  letter-spacing: -0.005em;
+}
+
+/* Larger paragraph / lead text */
+.lead, [class*="subtitle"] {
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.7;
+  color: #555555;
+}
+
+/* Small / caption text */
+small, .text-sm {
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+/* ─────────────────────────────────────────────
+   Utilities
+───────────────────────────────────────────── */
+@layer utilities {
+
+  /* Gold gradient text */
+  .text-gradient {
+    background: linear-gradient(135deg, #2563EB 0%, #93C5FD 50%, #2563EB 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* ── Typography helpers — Urban Company Style ── */
+  .type-display {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    color: #0A0A0A;
+  }
+
+  .type-heading {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    color: #0A0A0A;
+  }
+
+  .type-subheading {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.3;
+    color: #2C2C2C;
+  }
+
+  .type-body {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    letter-spacing: -0.005em;
+    line-height: 1.75;
+    color: #3D3D3D;
+  }
+
+  .type-caption {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-size: 13px;
+    letter-spacing: 0.01em;
+    line-height: 1.6;
+    color: #888888;
+  }
+
+  .type-label {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .type-price {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    color: #0A0A0A;
+  }
+
+  /* ─────────────────────────────────────────────
+     Premium Card System — White & Gold
+     border-radius: 16px
+     Layered shadow: subtle + medium
+     Gold gradient top accent line via ::before
+  ───────────────────────────────────────────── */
+  .card-premium {
+    position: relative;
+    background: #FFFFFF;
+    border: 1px solid #EFEFEF;
+    border-radius: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04), 0 8px 32px rgba(0,0,0,0.06);
+    padding: 36px 32px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+  }
+  .card-premium::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #2563EB, #93C5FD, #2563EB);
+  }
+  .card-premium:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 48px rgba(0,0,0,0.12);
+  }
+
+  .card-dark {
+    position: relative;
+    background: #FFFFFF;
+    border: 1px solid #EFEFEF;
+    border-radius: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04), 0 8px 32px rgba(0,0,0,0.06);
+    padding: 36px 32px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+  }
+  .card-dark::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #2563EB, #93C5FD, #2563EB);
+  }
+  .card-dark:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 48px rgba(0,0,0,0.12);
+  }
+
+  .card-featured {
+    position: relative;
+    background: #FFFFFF;
+    border: 2px solid #2563EB;
+    border-radius: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04), 0 8px 32px rgba(37,99,235,0.12);
+    padding: 36px 32px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+  }
+  .card-featured::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #2563EB, #93C5FD, #2563EB);
+  }
+  .card-featured:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 48px rgba(37,99,235,0.2);
+  }
+
+  .card-cta {
+    background: #FFFFFF;
+    border: 1px solid #EFEFEF;
+    border-radius: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04), 0 8px 32px rgba(0,0,0,0.06);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* ── Icon wrapper — warm cream gradient ── */
+  .card-icon,
+  .icon-wrap {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #EFF6FF, #DBEAFE);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .card-icon svg,
+  .icon-wrap svg,
+  .card-icon i,
+  .icon-wrap i {
+    width: 26px;
+    height: 26px;
+    color: #2563EB;
+    stroke: #2563EB;
+    stroke-width: 1.8;
+  }
+  .card-icon:hover,
+  .group:hover .card-icon,
+  .icon-wrap:hover,
+  .group:hover .icon-wrap {
+    transform: scale(1.05);
+    box-shadow: 0 4px 16px rgba(37,99,235,0.15);
+  }
+
+  .card-divider {
+    width: 100%;
+    height: 1px;
+    background: #EFEFEF;
+  }
+
+  .card-feature-item {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    font-family: var(--font-body);
+    font-size: 15px;
+    color: #555555;
+    letter-spacing: 0.01em;
+    line-height: 1.7;
+    transition: color 0.3s ease;
+  }
+  .card-feature-item:hover { color: #0A0A0A; }
+  .card-feature-dot {
+    flex-shrink: 0;
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    opacity: 0.6;
+  }
+  .group:hover .card-feature-dot { opacity: 1; }
+
+  /* ── Shine sweep animation (for buttons & cards) ── */
+  .shimmer-sweep {
+    position: relative;
+    overflow: hidden;
+  }
+  .shimmer-sweep::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent 40%, rgba(255,255,255,0.15) 50%, transparent 60%);
+    transform: translateX(-100%);
+  }
+  .shimmer-sweep:hover::after {
+    animation: shimmer-pass 0.5s ease forwards;
+  }
+
+  /* ── Section title gold underline — UC style ── */
+  .section-title {
+    letter-spacing: -0.025em;
+    position: relative;
+    display: inline-block;
+    padding-bottom: 12px;
+  }
+  .section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #2563EB, transparent);
+  }
+
+  /* ── Gold underline animation ── */
+  .gold-underline {
+    position: relative;
+    display: inline-block;
+  }
+  .gold-underline::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: #2563EB;
+    animation: underline-expand 1.5s ease forwards;
+  }
+
+  /* ── Fade in up animation for scroll ── */
+  .fade-in-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .fade-in-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── Premium button (primary) — Modern Blue ── */
+  .btn-premium {
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    padding: 14px 36px;
+    border-radius: 8px;
+    border: none;
+    background: linear-gradient(90deg, #1D4ED8, #2563EB);
+    color: #FFFFFF !important;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+  }
+  .btn-premium::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s ease;
+  }
+  .btn-premium:hover::after {
+    left: 150%;
+  }
+  .btn-premium:hover {
+    background: linear-gradient(90deg, #1E40AF, #1D4ED8);
+    color: #FFFFFF !important;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
+  }
+  .btn-premium:active {
+    transform: translateY(0);
+    box-shadow: none;
+  }
+  .btn-premium:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  /* ── Secondary / Outline button — UC style ── */
+  .btn-outline {
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    padding: 14px 36px;
+    border-radius: 8px;
+    border: 2px solid #2563EB;
+    background: transparent;
+    color: #2563EB;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+  }
+  .btn-outline:hover {
+    background: #2563EB;
+    color: #0A0A0A;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(37, 99, 235, 0.3);
+  }
+}
+
+/* ─────────────────────────────────────────────
+   Keyframes
+───────────────────────────────────────────── */
+@keyframes underline-expand {
+  from { width: 0; left: 50%; transform: translateX(-50%); }
+  to   { width: 100%; left: 0; transform: translateX(0); }
+}
+
+@keyframes float-subtle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes shimmer {
+  from { transform: translateX(-100%); }
+  to   { transform: translateX(200%);  }
+}
+
+@keyframes shimmer-pass {
+  from { transform: translateX(-100%); }
+  to   { transform: translateX(200%); }
+}
+
+.animate-shimmer {
+  animation: shimmer 1.2s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float-subtle 4s ease-in-out infinite;
+}
+
+/* ─────────────────────────────────────────────
+   Scrollbar — refined gold
+───────────────────────────────────────────── */
+::-webkit-scrollbar       { width: 6px; }
+::-webkit-scrollbar-track { background: #F8F8F8; }
+::-webkit-scrollbar-thumb {
+  background: #2563EB;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover { background: #1D4ED8; }
+
+/* ─────────────────────────────────────────────
+   Selection
+───────────────────────────────────────────── */
+::selection {
+  background: var(--color-primary);
+  color: #FFFFFF;
+}
+
+/* ─────────────────────────────────────────────
+   Link defaults
+───────────────────────────────────────────── */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ─────────────────────────────────────────────
+   Subtle diagonal line background pattern
+───────────────────────────────────────────── */
+.luxury-pattern {
+  background-image: 
+    radial-gradient(circle at 2px 2px, rgba(37,99,235,0.05) 1px, transparent 0),
+    linear-gradient(45deg, transparent 48%, rgba(37,99,235,0.02) 50%, transparent 52%);
+  background-size: 24px 24px, 100px 100px;
+}
+
+/* ─────────────────────────────────────────────
+   Premium badge styling
+───────────────────────────────────────────── */
+.premium-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 20px;
+  border: 1px solid #2563EB;
+  border-radius: 50px;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #2563EB;
+  background: rgba(37,99,235,0.05);
+}
